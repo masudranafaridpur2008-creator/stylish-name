@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Name & VIP Bio Generator - ফেসবুক ও গেমিং স্টাইলিশ নাম</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 650px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 24px;
+      background: linear-gradient(to right, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .input-box {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #38bdf8;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+    }
+    .input-box input {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #fff;
+      outline: none;
+      text-align: center;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #334155;
+      color: #cbd5e1;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(to right, #0284c7, #db2777);
+      color: white;
+    }
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .name-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      transition: 0.2s;
+    }
+    .name-card:hover {
+      border-color: #38bdf8;
+    }
+    .styled-text {
+      font-size: 16px;
+      word-break: break-all;
+      padding-right: 10px;
+    }
+    .copy-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .copy-btn:hover {
+      background: #059669;
+    }
+    .promo-box {
+      margin-top: 25px;
+      padding: 15px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px dashed #38bdf8;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .promo-box a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>✨ Stylish Name & VIP Bio Generator ✨</h1>
+      <p>ফেসবুক, টিকটক ও ফ্রি ফায়ার/পাবজি গেমের জন্য আকর্ষণীয় নাম তৈরি করুন ১ ক্লিকে!</p>
+    </header>
+
+    <div class="input-box">
+      <input type="text" id="userInput" placeholder="এখানে আপনার নাম লিখুন (যেমন: Masud Rana)..." oninput="generateStyles()">
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('names', this)">🔥 স্টাইলিশ নাম</button>
+      <button class="tab-btn" onclick="switchTab('bios', this)">👑 VIP ফেসবুক বায়ো</button>
+    </div>
+
+    <div id="outputList" class="result-list"></div>
+
+    <div class="promo-box">
+      <p style="margin-bottom: 5px; font-size: 13px; color: #cbd5e1;">চাকরি ও ভর্তির আবেদন করছেন?</p>
+      <a href="https://masudranafaridpur2008-creator.github.io/photo-resizer/" target="_blank">👉 ৩০০×৩০০ ছবি ও স্বাক্ষর তৈরি করুন এখানে ক্লিক করে</a>
+    </div>
+
+    <footer>
+      <p>© 2026 Stylish Name Maker | Made for Social Media & Gamers</p>
+    </footer>
+  </div>
+
+  <script>
+    // আপনার Monetag Direct Link (Glad link - 12435716)
+    const adLink = "https://otieu.com";
+    let currentTab = 'names';
+
+    const normalChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const fontMaps = [
+      "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵0123456789",
+      "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩0123456789",
+      "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ0123456789",
+      "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅0123456789",
+      "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡",
+      "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ０１２３４５６７８９",
+      "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂ️ⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ⓪①②③④⑤⑥⑦⑧⑨",
+      "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩0123456789",
+      "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀꜱᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀꜱᴛᴜᴠᴡxʏᴢ0123456789"
+    ];
+
+    const decorations = [
+      ["꧁༒☬", "☬༒꧂"],
+      ["★彡[", "]彡★"],
+      ["♛┈⛧┈┈•༶ ", " ༶•┈┈⛧┈♛"],
+      ["⚡ツ", "ツ⚡"],
+      ["『★』", "『★』"],
+      ["✿•˖* ", " *˖•✿"],
+      ["父 ", " 父"],
+      ["꧁༺", "༻꧂"],
+      ["亗 ", " 亗"],
+      ["❤️✨ ", " ✨❤️"]
+    ];
+
+    const vipBios = [
+      "👑 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐓𝐨 𝐌𝐲 𝐏𝐫𝐨𝐟𝐢𝐥𝐞 👑\n🔥 𝐒𝐢𝐦𝐩𝐥𝐞 𝐁𝐨𝐲 | 𝐁𝐢𝐠 𝐃𝐫𝐞𝐚𝐦𝐬\n📸 𝐏𝐡𝐨𝐭𝐨𝐠𝐫𝐚𝐩𝐡𝐲 𝐋𝐨𝐯𝐞𝐫\n🇧🇩 𝐏𝐫𝐨𝐮𝐝 𝐓𝐨 𝐁𝐞 𝐁𝐚𝐧𝐠𝐥𝐚𝐝𝐞𝐬𝐡𝐢",
+      "★彡[ 𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥 𝐀𝐜𝐜𝐨𝐮𝐧𝐭 ]彡★\n😎 𝐀𝐭𝐭𝐢𝐭𝐮𝐝𝐞 𝐃𝐞𝐩𝐞𝐧𝐝𝐬 𝐎𝐧 𝐘𝐨𝐮\n🎶 𝐌𝐮𝐬𝐢𝐜 𝐈𝐬 𝐌𝐲 𝐋𝐢𝐟𝐞\n💯 𝐒𝐢𝐧𝐠𝐥𝐞 & 𝐇𝐚𝐩𝐩𝐲",
+      "꧁༒☬ 𝐕𝐈𝐏 𝐀𝐜𝐜𝐨𝐮𝐧𝐭 ☬༒꧂\n🚀 𝐅𝐮𝐭𝐮𝐫𝐞 𝐃𝐫𝐞𝐚𝐦𝐞𝐫\n❤️ 𝐑𝐞𝐬𝐩𝐞𝐜𝐭 𝐅𝐨𝐫 𝐀𝐥𝐥\n✨ 𝐁𝐞𝐥𝐢𝐞𝐯𝐞 𝐈𝐧 𝐘𝐨𝐮𝐫𝐬𝐞𝐥𝐟",
+      "✿•˖* 𝐒𝐰𝐞𝐞𝐭 & 𝐒𝐢𝐦𝐩𝐥𝐞 *˖•✿\n🌸 𝐋𝐨𝐯𝐞 𝐌𝐲 𝐅𝐚𝐦𝐢𝐥𝐲\n📚 𝐒𝐭𝐮𝐝𝐞𝐧𝐭 | 𝐃𝐫𝐞𝐚𝐦𝐞𝐫\n😊 𝐀𝐥𝐰𝐚𝐲𝐬 𝐒𝐦𝐢𝐥𝐢𝐧𝐠",
+      "亗 𝐆𝐚𝐦𝐞𝐫 𝐁𝐨𝐲 亗\n🎮 𝐅𝐫𝐞𝐞 𝐅𝐢𝐫𝐞 / 𝐏𝐔𝐁𝐆 𝐋𝐨𝐯𝐞𝐫\n⚡ 𝐍𝐞𝐯𝐞𝐫 𝐆𝐢𝐯𝐞 𝐔𝐩\n🏆 𝐊𝐢𝐧𝐠 𝐎𝐟 𝐌𝐲 𝐎𝐰𝐧 𝐖𝐨𝐫𝐥𝐝"
+    ];
+
+    function convertText(text, map) {
+      const mapArray = Array.from(map);
+      return Array.from(text).map(char => {
+        const index = normalChars.indexOf(char);
+        return index !== -1 && mapArray[index] ? mapArray[index] : char;
+      }).join('');
+    }
+
+    function generateStyles() {
+      const outputList = document.getElementById('outputList');
+      outputList.innerHTML = '';
+
+      if (currentTab === 'bios') {
+        vipBios.forEach(bio => {
+          createCard(bio.replace(/\n/g, '<br>'), bio);
+        });
+        return;
+      }
+
+      let rawText = document.getElementById('userInput').value.trim();
+      if (!rawText) rawText = "Masud Rana";
+
+      // ফন্ট স্টাইল জেনারেট করা
+      fontMaps.forEach(map => {
+        const converted = convertText(rawText, map);
+        createCard(converted, converted);
+      });
+
+      // ডেকোরেশন ও সিম্বল স্টাইল জেনারেট করা
+      const fancyBase = convertText(rawText, fontMaps[1]);
+      decorations.forEach(dec => {
+        const decoratedText = dec[0] + fancyBase + dec[1];
+        createCard(decoratedText, decoratedText);
+      });
+    }
+
+    function createCard(displayHtml, copyText) {
+      const outputList = document.getElementById('outputList');
+      const card = document.createElement('div');
+      card.className = 'name-card';
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'styled-text';
+      textSpan.innerHTML = displayHtml;
+
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.innerText = 'Copy';
+      btn.onclick = function() {
+        navigator.clipboard.writeText(copyText).then(() => {
+          btn.innerText = 'Copied! ✔️';
+          btn.style.background = '#0284c7';
+          setTimeout(() => {
+            btn.innerText = 'Copy';
+            btn.style.background = '#10b981';
+          }, 2000);
+          // কপি বাটনে ক্লিক করলে Monetag Direct Link ওপেন হবে
+          window.open(adLink, '_blank');
+        });
+      };
+
+      card.appendChild(textSpan);
+      card.appendChild(btn);
+      outputList.appendChild(card);
+    }
+
+    function switchTab(tab, btnElement) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      generateStyles();
+    }
+
+    // পেজ লোড হলে ডিফল্ট নাম দেখাবে
+    generateStyles();
+  </script>
+</body>
+</html>
